@@ -1,0 +1,4 @@
+interface:
+  display_name: "Upgrade to Django 5.2"
+  short_description: "Upgrade apps to Django 5.2 and check compatibility"
+  default_prompt: "Use $upgrade-django-52 to upgrade this project to the latest Django 5.2.x and Python 3.12.x, review the resolved dependencies for Critical advisories, and verify the app."
