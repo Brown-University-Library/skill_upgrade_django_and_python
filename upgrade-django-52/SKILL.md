@@ -30,5 +30,13 @@ description: Upgrade an existing Django application to the latest stable 5.2.x r
 - Compare the **effective** middleware under the old and new settings. Django 3.2 already ignored `MIDDLEWARE_CLASSES`. Copying its entries into `MIDDLEWARE` can activate new behavior. Keep working middleware and its ordering. If the old list was inactive, assess `SecurityMiddleware`, `CommonMiddleware`, and `CsrfViewMiddleware` against real headers, hosts, redirect behavior, and form submissions. Also check whether the app uses Django sessions, authentication, or messages. Apply the user’s middleware decision for this project.
 - For embeddable pages, check the final response headers and whether a browser displays the viewer inside an intended embedding page. A 200 response alone cannot establish this. When the user defers framing changes and requests a note, record how to evaluate `XFrameOptionsMiddleware` and CSP `frame-ancestors` in the requested location.
 - If a producer or consumer changes, pass one representative item between the two library versions used on either side. For example, enqueue a job in an isolated queue and have the worker’s reader load the stored job. A mock asserting the enqueue call cannot check the stored format.
-- Install from the finished lock in a clean environment. Exercise production and test groups separately when they differ. Run the normal suite, Django’s system check, and a representative request through the app’s WSGI or ASGI entry point. For database-backed apps, check migrations against a disposable test database. For apps serving static files, check collection into a temporary directory.
+- Install from the finished lock in a fresh local environment. For uv, run the check from the project root, using the deployment’s exact Python patch, dependency groups, and extras. For example, if deployment uses Python 3.12.16 and the `staging` group, run
+
+  ```sh
+  check_dir=$(mktemp -d) &&
+    UV_PROJECT_ENVIRONMENT="$check_dir/venv" uv sync --locked --no-cache --python 3.12.16 --group staging
+  ```
+
+  The temporary environment keeps the working `.venv` intact. `--locked` checks the existing lockfile. `--no-cache` fetches dependencies again so a wheel cached from an earlier build cannot hide a broken source build. If the install fails, record the first failing dependency and error, then repeat the check after the fix.
+- Exercise production and test groups separately when they differ. Run the normal suite, Django’s system check, and a representative request through the app’s WSGI or ASGI entry point. For database-backed apps, check migrations against a disposable test database. For apps serving static files, check collection into a temporary directory.
 - Check changed Python files with Pylance or Pyright using the project’s interpreter and settings. Report the minimums, installed versions, tests and startup checks actually run, and any integration or advisory coverage still unverified.
