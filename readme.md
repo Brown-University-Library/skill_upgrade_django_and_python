@@ -10,6 +10,8 @@ This skill helps a coding assistant upgrade an existing application to the lates
 
 Start with the [upgrade workflow](upgrade-django-52/SKILL.md). It calls for testing the original application first, checking the proposed changes with `django-upgrade`, and testing the upgraded app through its normal entry points. It also asks the assistant to recommend missing Django security defaults when they would benefit the app, explain what working behavior could change, and describe how to test the recommendation before enabling it.
 
+The assistant checks the Git branch before editing and compares Django’s migration plan before and after the upgrade. If migrations are pending, the [migration walkthrough](upgrade-django-52/SKILL.md#check-whether-the-upgrade-requires-a-database-migration) explains how to rehearse them on a restored copy and verify the affected records. Projects that use MySQL can also use the [mysqlclient compatibility check](upgrade-django-52/references/mysqlclient-server-check.md) to test a candidate release before changing their dependency range.
+
 The [Critical advisory review](upgrade-django-52/references/critical-dependencies.md) covers both the exact versions selected for the upgrade and earlier releases with published Critical advisories. That distinction matters when the latest version is already fixed but you want the package manager to keep a minimum version in place.
 
 ## Local installation
